@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YourFlowers – Blumenlieferung Frankfurt</title>
+  <meta name="description" content="YourFlowers liefert frische Sträuße und Blumen in Frankfurt am Main und Umgebung. Schnell per WhatsApp bestellen." />
+
+  <style>
+    :root{
+      --bg:#0f1513;
+      --card:rgba(255,255,255,0.06);
+      --border:rgba(255,255,255,0.12);
+      --text:#f3f6f4;
+      --muted:rgba(243,246,244,0.75);
+      --accent:#7ddf9b;
+      --accent2:#ff86b7;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 10% 0%, rgba(125,223,155,0.20), transparent 55%),
+        radial-gradient(800px 550px at 100% 20%, rgba(255,134,183,0.18), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1120px,92%); margin:0 auto}
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(15,21,19,0.65);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:0.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(125,223,155,0.95), rgba(255,134,183,0.85));
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .links{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      font-size:14px;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,0.07);}
+    .btn.primary{
+      border-color: rgba(125,223,155,0.45);
+      background: rgba(125,223,155,0.16);
+    }
+    .btn.ig{
+      border-color: rgba(255,134,183,0.35);
+      background: rgba(255,134,183,0.14);
+    }
+
+    /* HERO */
+    .hero{
+      padding: 64px 0 28px;
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero h1{
+      margin:0 0 10px;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height:1.05;
+    }
+    .hero p{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: 16px;
+      max-width: 60ch;
+    }
+
+    .pill-row{display:flex; gap:10px; flex-wrap:wrap; margin: 10px 0 18px}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(125,223,155,0.12);
+    }
+    .cta-row{display:flex; gap:10px; flex-wrap:wrap}
+
+    .card{
+      border:1px solid var(--border);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.30);
+    }
+
+    /* IMAGE PLACEHOLDER */
+    .hero-image{
+      border-radius: 20px;
+      border:1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+        url("https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=1200&q=60");
+      background-size: cover;
+      background-position: center;
+      min-height: 320px;
+      display:flex;
+      align-items:flex-end;
+      padding:16px;
+      overflow:hidden;
+    }
+    .hero-badge{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.35);
+      font-size: 14px;
+    }
+
+    /* SECTIONS */
+    section{padding: 46px 0}
+    h2{margin:0 0 10px; font-size: 22px}
+    .sub{margin:0 0 18px; color:var(--muted)}
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .item h3{margin:0 0 6px; font-size:16px}
+    .item p{margin:0; color:var(--muted); font-size:14px}
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+
+    .list{
+      margin: 10px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    .list li{
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+    }
+
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      outline: none;
+    }
+    textarea{min-height: 120px; resize: vertical}
+    .hint{color:var(--muted); font-size:13px; margin:8px 0 0}
+
+    footer{
+      border-top:1px solid var(--border);
+      padding: 22px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr; padding-top: 48px;}
+      .grid3{grid-template-columns: 1fr;}
+      .split{grid-template-columns: 1fr;}
+      .links{display:none;}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>YourFlowers</div>
+      </div>
+
+      <nav class="links" aria-label="Navigation">
+        <a class="btn" href="#angebote">Angebote</a>
+        <a class="btn" href="#ablauf">So bestellst du</a>
+        <a class="btn" href="#lieferung">Lieferung</a>
+        <a class="btn ig" href="https://www.instagram.com/yourflowersfrankfurt?igsh=MWphaHFwYnZncWJqbg==" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn primary" href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="start">
+      <div class="card">
+        <h1>Blumenlieferung in Frankfurt & Umgebung.</h1>
+        <p>
+          YourFlowers liefert frische Sträuße und Blumen in Frankfurt am Main und Umgebung –
+          schnell, zuverlässig und liebevoll gebunden. Bestellung einfach per WhatsApp, Anruf oder Instagram.
+        </p>
+
+        <div class="pill-row">
+          <div class="pill"><span class="dot"></span> 100% Lieferung</div>
+          <div class="pill"><span class="dot" style="background: var(--accent2)"></span> Für jeden Anlass</div>
+          <div class="pill"><span class="dot"></span> Wunschtext für Karte</div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary"
+             href="https://wa.me/4915752801150?text=Hallo%20YourFlowers%2C%20ich%20m%C3%B6chte%20einen%20Blumenstrau%C3%9F%20in%20Frankfurt%20bestellen.%20Budget%3A%20___%20%E2%82%AC.%20Lieferadresse%3A%20___%20.%20Lieferdatum%3A%20___%20.%20Kartentext%3A%20___"
+             target="_blank" rel="noopener">
+            Per WhatsApp bestellen
+          </a>
+          <a class="btn" href="tel:+4915752801150">Anrufen</a>
+          <a class="btn ig" href="https://www.instagram.com/yourflowersfrankfurt?igsh=MWphaHFwYnZncWJqbg==" target="_blank" rel="noopener">Instagram öffnen</a>
+        </div>
+
+        <p class="hint">
+          Kontakt: <strong>01575 2801150</strong> · Lieferung in Frankfurt am Main & Umgebung
+        </p>
+      </div>
+
+      <div class="hero-image" role="img" aria-label="Blumenfoto">
+        <div class="hero-badge">
+          <strong>Beliebt:</strong>
+          <span style="color: var(--muted)">Rosen · Saisonsträuße · Überraschung</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANGEBOTE -->
+    <section id="angebote">
+      <h2>Angebote</h2>
+      <p class="sub">Wähle eine Kategorie – wir machen den Rest.</p>
+
+      <div class="grid3">
+        <div class="card item">
+          <h3>Sträuße</h3>
+          <p>Geburtstag, Danke, Liebe – nach Wunsch & Budget gebunden.</p>
+        </div>
+        <div class="card item">
+          <h3>Premium-Strauß</h3>
+          <p>Größer, edler, mehr Volumen – ideal für besondere Anlässe.</p>
+        </div>
+        <div class="card item">
+          <h3>Überraschungsstrauß</h3>
+          <p>Du sagst Farbe/Budget – wir gestalten kreativ & saisonal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABLAUF -->
+    <section id="ablauf">
+      <h2>So bestellst du</h2>
+      <p class="sub">In 3 Schritten zur Lieferung – ohne Stress.</p>
+
+      <div class="grid3">
+        <div class="card item">
+          <h3>1) Kontakt aufnehmen</h3>
+          <p>WhatsApp, Telefon oder Instagram DM.</p>
+        </div>
+        <div class="card item">
+          <h3>2) Wunsch auswählen</h3>
+          <p>Budget, Farbe, Anlass, Karte und Lieferdatum schicken.</p>
+        </div>
+        <div class="card item">
+          <h3>3) Wir liefern</h3>
+          <p>In Frankfurt & Umgebung pünktlich an deine Adresse.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIEFERUNG -->
+    <section id="lieferung">
+      <h2>Lieferung (Frankfurt & Umgebung)</h2>
+      <p class="sub">
+        YourFlowers ist ein reiner Lieferservice. Die Lieferzeit hängt von Verfügbarkeit und Entfernung ab.
+      </p>
+
+      <div class="split">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Lieferinfos</h3>
+          <ul class="list">
+            <li>Liefergebiet: Frankfurt am Main + Umgebung</li>
+            <li>Wunschdatum möglich (z.B. Geburtstag, Überraschung)</li>
+            <li>Grußkarte mit Wunschtext</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Was du uns schickst</h3>
+          <ul class="list">
+            <li>Budget (z.B. 25€, 40€, 60€)</li>
+            <li>Farben / Stil (z.B. Pastell, Rot, Weiß-Grün)</li>
+            <li>Lieferadresse + Datum/Uhrzeit</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt">
+      <h2>Kontakt</h2>
+      <p class="sub">Bestellung am schnellsten per WhatsApp – alternativ per Instagram DM.</p>
+
+      <div class="split">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Direkt bestellen</h3>
+          <ul class="list">
+            <li><strong>WhatsApp / Telefon:</strong> 01575 2801150</li>
+            <li><strong>Instagram:</strong> @yourflowersfrankfurt</li>
+            <li><strong>Liefergebiet:</strong> Frankfurt am Main & Umgebung</li>
+            <li><strong>Hinweis:</strong> Keine Abholung – nur Lieferung</li>
+          </ul>
+
+          <div class="cta-row" style="margin-top:12px;">
+            <a class="btn primary"
+               href="https://wa.me/4915752801150?text=Hallo%20YourFlowers%2C%20ich%20m%C3%B6chte%20bestellen.%20Budget%3A%20___%20%E2%82%AC%20%7C%20Farben%3A%20___%20%7C%20Lieferadresse%3A%20___%20%7C%20Datum%3A%20___%20%7C%20Kartentext%3A%20___"
+               target="_blank" rel="noopener">
+              WhatsApp öffnen
+            </a>
+            <a class="btn" href="tel:+4915752801150">Jetzt anrufen</a>
+            <a class="btn ig"
+               href="https://www.instagram.com/yourflowersfrankfurt?igsh=MWphaHFwYnZncWJqbg=="
+               target="_blank" rel="noopener">
+              Instagram DM
+            </a>
+          </div>
+
+          <p class="hint">
+            Tipp: Wenn du später einen Shop möchtest, kann ich dir auch einen Bestellbereich mit Paketen bauen.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Kurzanfrage (WhatsApp)</h3>
+          <form id="orderForm">
+            <input id="name" placeholder="Dein Name" />
+            <input id="budget" placeholder="Budget (z.B. 35€)" />
+            <input id="colors" placeholder="Farben / Stil (z.B. Pastell, Rot)" />
+            <input id="address" placeholder="Lieferadresse (Frankfurt/Umgebung)" />
+            <input id="date" placeholder="Lieferdatum (z.B. Sa 18:00)" />
+            <textarea id="message" placeholder="Kartentext / Extra-Wünsche"></textarea>
+            <button class="btn primary" type="submit">Per WhatsApp senden</button>
+            <p class="hint">Das Formular sendet dir die Daten als WhatsApp-Nachricht.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> YourFlowers ·
+        <a href="https://www.instagram.com/yourflowersfrankfurt?igsh=MWphaHFwYnZncWJqbg==" target="_blank" rel="noopener">Instagram</a>
+        · Impressum · Datenschutz
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Formular -> WhatsApp Nachricht erstellen
+    const form = document.getElementById("orderForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const budget = document.getElementById("budget").value.trim();
+      const colors = document.getElementById("colors").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const date = document.getElementById("date").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const text =
+`Hallo YourFlowers,
+ich möchte Blumen in Frankfurt/Umgebung bestellen.
+
+Name: ${name || "-"}
+Budget: ${budget || "-"}
+Farben/Stil: ${colors || "-"}
+Lieferadresse: ${address || "-"}
+Lieferdatum: ${date || "-"}
+Kartentext/Info: ${message || "-"}`;
+
+      const url = "https://wa.me/4915752801150?text=" + encodeURIComponent(text);
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
+
